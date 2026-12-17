@@ -16,6 +16,7 @@
     <meta property="og:image" content="assets/og-cover.jpg" />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/avatar.png" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
       :root {
         --bg: #070612;
@@ -510,6 +511,17 @@
       });
 
       render();
+
+      // Telegram Mini App native integration
+      if (window.Telegram && window.Telegram.WebApp) {
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        try {
+          tg.setHeaderColor("#070612");
+          tg.setBackgroundColor("#070612");
+        } catch (_) {}
+      }
     </script>
   </body>
 </html>
