@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkudarnovGames — Play 8 Free HTML5 Browser Games Instantly</title>
+    <meta
+      name="description"
+      content="Play 8 fast, addictive HTML5 browser games by SkudarnovGames on PC & mobile — no downloads, no installs. Drift Fury, Neon Swarm, Merge Bastion, Hexa Stack & more!"
+    />
+    <meta property="og:title" content="SkudarnovGames — Free Instant Browser Games" />
+    <meta
+      property="og:description"
+      content="Play Drift Fury, Neon Swarm, Merge Bastion, Hexa Stack and 4 more HTML5 games free in your browser — PC & mobile!"
+    />
+    <meta property="og:image" content="assets/og-cover.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/avatar.png" />
+    <style>
+      :root {
+        --bg: #070612;
+        --card: #100e24;
+        --card-hover: #171433;
+        --border: rgba(56, 189, 248, 0.22);
+        --border-hot: rgba(250, 204, 21, 0.55);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --cyan: #22d3ee;
+        --gold: #facc15;
+        --pink: #f43f5e;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(244, 63, 94, 0.16), transparent 42%),
+          radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.16), transparent 40%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.45;
+        padding: 28px 16px 56px;
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 22px;
+        border: 2px solid var(--cyan);
+        box-shadow: 0 0 28px rgba(34, 211, 238, 0.35);
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        background: linear-gradient(90deg, var(--gold), #fb7185, var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 8px;
+      }
+
+      .tagline {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 560px;
+        margin: 0 auto 18px;
+      }
+
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .soc-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .soc-btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--cyan);
+        background: rgba(34, 211, 238, 0.14);
+      }
+
+      .soc-btn.yt { border-color: rgba(244, 63, 94, 0.45); }
+      .soc-btn.tg { border-color: rgba(56, 189, 248, 0.45); }
+      .soc-btn.itch { border-color: rgba(250, 204, 21, 0.45); }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--muted);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .pill.active,
+      .pill:hover {
+        color: #070612;
+        background: var(--cyan);
+        border-color: var(--cyan);
+      }
+
+      .lang-btn {
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid rgba(250, 204, 21, 0.4);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .card.featured {
+        border-color: var(--border-hot);
+        box-shadow: 0 0 24px rgba(250, 204, 21, 0.1);
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        background: var(--card-hover);
+        border-color: var(--cyan);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      .thumb-wrap {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #0b091a;
+      }
+
+      .thumb-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.28s ease;
+      }
+
+      .card:hover .thumb-wrap img {
+        transform: scale(1.04);
+      }
+
+      .badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(7, 6, 18, 0.85);
+        color: var(--cyan);
+        border: 1px solid rgba(34, 211, 238, 0.5);
+      }
+
+      .badge.hot {
+        color: #070612;
+        background: var(--gold);
+        border-color: var(--gold);
+      }
+
+      .body {
+        padding: 15px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .title {
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .genre {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-bottom: 14px;
+        flex: 1;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .play-btn {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 14px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: #070612;
+        background: linear-gradient(90deg, var(--gold), #fb923c);
+        transition: filter 0.15s ease, transform 0.12s ease;
+      }
+
+      .play-btn:hover {
+        filter: brightness(1.08);
+        transform: scale(1.02);
+      }
+
+      .mirror-btn {
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 12.5px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transition: border-color 0.15s ease;
+      }
+
+      .mirror-btn:hover {
+        border-color: var(--cyan);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 38px;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <img class="avatar" src="assets/avatar.png" alt="SkudarnovGames logo" />
+        <h1>SKUDARNOVGAMES</h1>
+        <p class="tagline" id="tagline">
+          Fast, lightweight HTML5 browser games built for instant play on PC &amp; mobile — zero downloads, zero installs.
+        </p>
+        <div class="socials">
+          <a class="soc-btn yt" href="https://www.youtube.com/@SkudarnovGames" target="_blank" rel="noopener">▶ YouTube Shorts</a>
+          <a class="soc-btn tg" href="https://t.me/SkudarnovGames" target="_blank" rel="noopener">✈ Telegram @SkudarnovGames</a>
+          <a class="soc-btn itch" href="https://skudarnovgames.itch.io" target="_blank" rel="noopener">🕹 itch.io Studio</a>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="pill active" data-cat="all">All (8)</button>
+          <button class="pill" data-cat="action">Action</button>
+          <button class="pill" data-cat="puzzle">Puzzle &amp; Merge</button>
+          <button class="pill" data-cat="sports">Sports &amp; Cards</button>
+        </div>
+        <button class="lang-btn" id="lang-btn">RU / EN</button>
+      </div>
+
+      <main class="grid" id="grid"></main>
+
+      <footer>
+        © 2026 SkudarnovGames · All games run directly in your browser on desktop &amp; mobile.
+      </footer>
+    </div>
+
+    <script>
+      const GAMES = [
+        {
+          slug: "drift-fury",
+          title: "Drift Fury",
+          cat: "action",
+          featured: true,
+          badge: { en: "🔥 NEW · TOP PICK", ru: "🔥 ХИТ · НОВИНКА" },
+          genre: { en: "Drift Roguelite", ru: "Дрифт-рогалик" },
+          desc: {
+            en: "Slide through cyber swarms leaving burning twin tire trails, smash barrels, ram bosses with Nitro & upgrade 3 drift cars.",
+            ru: "Синтвейв-выживач на дрифте: сжигай толпы огненным следом шин, взрывай бочки, тарань боссов Нитро и качай 3 машины."
+          },
+          playgama: "https://playgama.ai/play/3zodsjx2jj6hp5",
+          itch: "https://skudarnovgames.itch.io/drift-fury"
+        },
+        {
+          slug: "neon-swarm",
+          title: "Neon Swarm",
+          cat: "action",
+          featured: true,
+          badge: { en: "⚡ NEW · v0.2", ru: "⚡ НОВИНКА · v0.2" },
+          genre: { en: "Cyber Survivor", ru: "Неоновый выживач" },
+          desc: {
+            en: "Brotato-style cyber arena with 3 ships, 6 auto-firing weapons, 3 unique bosses, daily challenges & global leaderboard.",
+            ru: "Арена-выживач в духе Brotato: 3 корабля, 6 авто-пушек, 3 босса, ежедневные челленджи и глобальный лидерборд."
+          },
+          playgama: "https://playgama.ai/play/22n7itbhc36zs3",
+          itch: "https://skudarnovgames.itch.io/neon-swarm"
+        },
+        {
+          slug: "merge-bastion",
+          title: "Merge Bastion",
+          cat: "puzzle",
+          featured: true,
+          badge: { en: "🛡️ NEW", ru: "🛡️ НОВИНКА" },
+          genre: { en: "Merge Defense", ru: "Слияние + башни" },
+          desc: {
+            en: "Merge turrets on a 4×4 grid, tap Merge All, toggle 2× battle speed & defend your fortress wall against Boss Titans.",
+            ru: "Объединяй пушки на сетке 4×4, жми Merge All, включай ускорение 2× и отбивай волны титанов."
+          },
+          playgama: "https://playgama.ai/play/6qsbquuykxyfux",
+          itch: "https://skudarnovgames.itch.io/merge-bastion"
+        },
+        {
+          slug: "hexa-stack",
+          title: "Hexa Stack",
+          cat: "puzzle",
+          featured: true,
+          badge: { en: "🧩 NEW", ru: "🧩 НОВИНКА" },
+          genre: { en: "2.5D Hexa Sort", ru: "2.5D Пазл" },
+          desc: {
+            en: "Glossy 2.5D hex sorting puzzle with parabolic cascade flips, marimba chimes, 3 visual themes & boosters.",
+            ru: "Глянцевый 2.5D Hexa Sort с каскадным перелистыванием, звуками маримбы, 3 темами и бустерами."
+          },
+          playgama: "https://playgama.ai/play/ncqxfoshw2ptaj",
+          itch: "https://skudarnovgames.itch.io/hexa-stack"
+        },
+        {
+          slug: "star-cup",
+          title: "Star Cup",
+          cat: "puzzle",
+          featured: false,
+          badge: { en: "ARCADE", ru: "АРКАДА" },
+          genre: { en: "Physics Merge", ru: "Физика / Слияние" },
+          desc: {
+            en: "Drop and merge glowing cosmic planets inside the gravity cup without overflowing the top line.",
+            ru: "Сбрасывай и объединяй космические планеты в стакане — не дай им переполнить линию."
+          },
+          playgama: "https://playgama.ai/play/hfikoxphy7mb6f",
+          itch: "https://skudarnovgames.itch.io/star-cup"
+        },
+        {
+          slug: "finish-sprint",
+          title: "Finish Sprint",
+          cat: "sports",
+          featured: false,
+          badge: { en: "CARDS", ru: "КАРТЫ" },
+          genre: { en: "Card Racing", ru: "Карточный спринт" },
+          desc: {
+            en: "Tactical card-driven sprint race — manage stamina, pick drafting lines & unleash your final kick.",
+            ru: "Тактическая карточная гонка: распределяй силы, лови слипстрим и выдавай финишный рывок."
+          },
+          playgama: "https://playgama.ai/play/sfdofeeii6pttq",
+          itch: "https://skudarnovgames.itch.io/finish-sprint"
+        },
+        {
+          slug: "keep-the-pace",
+          title: "Keep the Pace",
+          cat: "sports",
+          featured: false,
+          badge: { en: "STRATEGY", ru: "СТРАТЕГИЯ" },
+          genre: { en: "Running Tactics", ru: "Тактика бега" },
+          desc: {
+            en: "Balance your running pace, weather, and energy reserves across a competitive race distance.",
+            ru: "Управляй темпом, пульсом и запасом сил на дистанции, чтобы обойти соперников на финише."
+          },
+          playgama: "https://playgama.ai/play/ctqt37qputt5tw",
+          itch: "https://skudarnovgames.itch.io/keep-the-pace"
+        },
+        {
+          slug: "race-to-the-finish",
+          title: "Race to the Finish",
+          cat: "sports",
+          featured: false,
+          badge: { en: "MARATHON", ru: "МАРАФОН" },
+          genre: { en: "Marathon Tactics", ru: "Марафон" },
+          desc: {
+            en: "Plan nutrition, splits, and tactical surges to conquer the full marathon distance.",
+            ru: "Планируй раскладку, питание и ускорения, чтобы покорить марафонскую дистанцию."
+          },
+          playgama: "https://playgama.ai/play/rrxyzdtfkukw6h",
+          itch: "https://skudarnovgames.itch.io/race-to-the-finish-marathon-tactics"
+        }
+      ];
+
+      let lang = navigator.language && navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en";
+      let cat = "all";
+
+      function render() {
+        document.getElementById("tagline").textContent =
+          lang === "ru"
+            ? "Быстрые HTML5-игры от SkudarnovGames — открываются за секунду с ПК и телефона, без скачивания и регистрации."
+            : "Fast, lightweight HTML5 browser games built for instant play on PC & mobile — zero downloads, zero installs.";
+
+        const list = cat === "all" ? GAMES : GAMES.filter((g) => g.cat === cat);
+        const grid = document.getElementById("grid");
+        grid.innerHTML = list
+          .map(
+            (g) => `
+          <article class="card ${g.featured ? "featured" : ""}">
+            <div class="thumb-wrap">
+              <img src="assets/${g.slug}.jpg" alt="${g.title}" loading="lazy" />
+              <span class="badge ${g.featured ? "hot" : ""}">${g.badge[lang]}</span>
+            </div>
+            <div class="body">
+              <div class="title-row">
+                <h2 class="title">${g.title}</h2>
+                <span class="genre">${g.genre[lang]}</span>
+              </div>
+              <p class="desc">${g.desc[lang]}</p>
+              <div class="actions">
+                <a class="play-btn" href="${g.playgama}" target="_blank" rel="noopener">${lang === "ru" ? "▶ ИГРАТЬ" : "▶ PLAY NOW"}</a>
+                <a class="mirror-btn" href="${g.itch}" target="_blank" rel="noopener">itch.io</a>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      document.getElementById("filters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        cat = btn.dataset.cat;
+        document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === btn));
+        render();
+      });
+
+      document.getElementById("lang-btn").addEventListener("click", () => {
+        lang = lang === "ru" ? "en" : "ru";
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
