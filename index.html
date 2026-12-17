@@ -326,10 +326,10 @@
           Fast, lightweight HTML5 browser games built for instant play on PC &amp; mobile — zero downloads, zero installs.
         </p>
         <div class="socials">
-          <a class="soc-btn tg" href="https://t.me/SkudarnovGames" target="_blank" rel="noopener">✈ Join Telegram @SkudarnovGames (New Drops)</a>
-          <a class="soc-btn tg" href="https://t.me/skudarnovgames_pub_bot/games" target="_blank" rel="noopener">🕹 Telegram Mini App</a>
-          <a class="soc-btn yt" href="https://www.youtube.com/@SkudarnovGames" target="_blank" rel="noopener">▶ YouTube Shorts</a>
-          <a class="soc-btn itch" href="https://skudarnovgames.itch.io" target="_blank" rel="noopener">itch.io</a>
+          <a class="soc-btn tg" data-track="telegram" href="https://t.me/SkudarnovGames" target="_blank" rel="noopener">✈ Join Telegram @SkudarnovGames (New Drops)</a>
+          <a class="soc-btn tg" data-track="miniapp" href="https://t.me/skudarnovgames_pub_bot/games" target="_blank" rel="noopener">🕹 Telegram Mini App</a>
+          <a class="soc-btn yt" data-track="youtube" href="https://www.youtube.com/@SkudarnovGames" target="_blank" rel="noopener">▶ YouTube Shorts</a>
+          <a class="soc-btn itch" data-track="itch_studio" href="https://skudarnovgames.itch.io" target="_blank" rel="noopener">itch.io</a>
         </div>
       </header>
 
@@ -506,8 +506,8 @@
               </div>
               <p class="desc">${g.desc[lang]}</p>
               <div class="actions">
-                <a class="play-btn" href="${g.playgama}" target="_blank" rel="noopener">${lang === "ru" ? "▶ ИГРАТЬ" : "▶ PLAY NOW"}</a>
-                <a class="mirror-btn" href="${g.itch}" target="_blank" rel="noopener">itch.io</a>
+                <a class="play-btn" data-track="${g.slug}" href="${g.playgama}" target="_blank" rel="noopener">${lang === "ru" ? "▶ ИГРАТЬ" : "▶ PLAY NOW"}</a>
+                <a class="mirror-btn" data-track="${g.slug}_itch" href="${g.itch}" target="_blank" rel="noopener">itch.io</a>
               </div>
             </div>
           </article>
@@ -532,6 +532,7 @@
       render();
 
       // Telegram Mini App native integration
+      const isTgMiniApp = Boolean(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
       if (window.Telegram && window.Telegram.WebApp) {
         const tg = window.Telegram.WebApp;
         tg.ready();
@@ -541,6 +542,40 @@
           tg.setBackgroundColor("#070612");
         } catch (_) {}
       }
+
+      // Privacy-friendly traffic attribution beacon -> analytics.pavel-skudarnov.ru
+      (function () {
+        const TRACK_URL = "https://analytics.pavel-skudarnov.ru/api/track";
+        const params = new URLSearchParams(window.location.search);
+        const rawSrc = params.get("src") || params.get("utm_source") || "";
+        const refHost = (() => { try { return document.referrer ? new URL(document.referrer).hostname : ""; } catch { return ""; } })();
+        let src = rawSrc.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 48);
+        if (!src) {
+          if (isTgMiniApp) src = "tg_miniapp";
+          else if (refHost.includes("youtube") || refHost.includes("youtu.be")) src = "yt";
+          else if (refHost.includes("tiktok")) src = "tt";
+          else if (refHost.includes("instagram") || refHost.includes("l.instagram")) src = "ig";
+          else if (refHost.includes("t.me") || refHost.includes("telegram")) src = "tg";
+          else if (refHost.includes("gamejolt")) src = "gj";
+          else if (refHost.includes("itch.io")) src = "itch";
+          else src = "direct";
+        }
+        function sendTrack(eventType, target) {
+          const payload = JSON.stringify({ eventType, source: src, target, referrerHost: refHost });
+          try {
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(TRACK_URL, new Blob([payload], { type: "application/json" }));
+            } else {
+              fetch(TRACK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+            }
+          } catch (_) {}
+        }
+        sendTrack("hub_visit", "hub");
+        document.addEventListener("click", (e) => {
+          const link = e.target.closest("a[data-track]");
+          if (link) sendTrack("hub_click", link.dataset.track);
+        });
+      })();
     </script>
   </body>
 </html>
