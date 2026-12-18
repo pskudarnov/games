@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkudarnovGames — Play 10 Free HTML5 Browser Games Instantly</title>
+    <title>SkudarnovGames — Play 14 Free HTML5 Browser Games Instantly</title>
     <meta
       name="description"
-      content="Play 10 fast, addictive HTML5 browser games by SkudarnovGames on PC & mobile — no downloads, no installs. Drift Fury, Neon Swarm, Merge Bastion, Hexa Stack & more!"
+      content="Play 14 fast, addictive HTML5 browser games by SkudarnovGames on PC & mobile — no downloads, no installs. Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen & more!"
     />
     <meta property="og:title" content="SkudarnovGames — Free Instant Browser Games" />
     <meta
       property="og:description"
-      content="Play Drift Fury, Neon Swarm, Merge Bastion, Hexa Stack and 6 more HTML5 games free in your browser — PC & mobile!"
+      content="Play Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen and 10 more HTML5 games free in your browser — PC & mobile!"
     />
     <meta property="og:url" content="https://pskudarnov.github.io/games/" />
     <meta property="og:image" content="https://pskudarnov.github.io/games/assets/og-cover.jpg" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SkudarnovGames — Play 10 Free HTML5 Browser Games Instantly" />
+    <meta name="twitter:title" content="SkudarnovGames — Play 14 Free HTML5 Browser Games Instantly" />
     <meta
       name="twitter:description"
-      content="Play Drift Fury, Neon Swarm, Merge Bastion, Hexa Stack and 6 more HTML5 games free in your browser — PC & mobile!"
+      content="Play Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen and 10 more HTML5 games free in your browser — PC & mobile!"
     />
     <meta name="twitter:image" content="https://pskudarnov.github.io/games/assets/og-cover.jpg" />
     <link rel="icon" href="assets/avatar.png" />
@@ -361,6 +361,58 @@
     <script>
       const GAMES = [
         {
+          slug: "hotel-nocturne",
+          title: "Hotel Nocturne",
+          cat: "puzzle",
+          featured: true,
+          badge: { en: "✨ NEW · ART-DECO MATCH-3", ru: "✨ НОВИНКА · АРТ-ДЕКО 3-В-РЯД" },
+          genre: { en: "Art-Deco Match-3", ru: "Арт-деко три в ряд" },
+          desc: {
+            en: "Match faceted gems, unleash Golden Super Prisms, ride the 5-win Night Express & restore 4 luxury 1920s hotel rooms!",
+            ru: "Собирай кристаллы, запускай Золотую Супер-Призму, побеждай в «Ночном экспрессе» и реставрируй 4 зала отеля!"
+          },
+          playgama: "https://playgama.ai/play/q4djxy4hybsvpr"
+        },
+        {
+          slug: "block-blastik",
+          title: "Block Blastik",
+          cat: "puzzle",
+          featured: true,
+          badge: { en: "🍊 NEW · CAPYBARA PUZZLE", ru: "🍊 НОВИНКА · БЛОКИ + КАПИБАРА" },
+          genre: { en: "8×8 Block Puzzle", ru: "Блоки 8×8" },
+          desc: {
+            en: "Glossy 8×8 block puzzle with combos, 15 Adventure levels, collectible postcards & a capybara wardrobe with 9 outfits + 5 block skins!",
+            ru: "Сочные блоки 8×8 с комбо, «Приключением капибары» на 15 уровней, открытками и гардеробом из 9 нарядов и 5 скинов!"
+          },
+          playgama: "https://playgama.ai/play/isvv5w5t5n36wn"
+        },
+        {
+          slug: "slova-puzzle",
+          title: "Slova Puzzle",
+          cat: "puzzle",
+          featured: true,
+          badge: { en: "📝 NEW · RU/EN WORDS", ru: "📝 НОВИНКА · 5 БУКВ RU/EN" },
+          genre: { en: "Word Puzzle", ru: "Словесная игра" },
+          desc: {
+            en: "Bilingual 5-letter word game with Daily Word archive calendar, 3-Minute Sprint, 7th-row Second Wind & 5 editorial tile themes.",
+            ru: "Слова из 5 букв (RU/EN): календарь «Слов дня» с кубками, Спринт 3 минуты, 7-я попытка и магазин из 5 тем."
+          },
+          playgama: "https://playgama.ai/play/qd27otwjqqgf2m"
+        },
+        {
+          slug: "sudoku-zen",
+          title: "Sudoku Zen",
+          cat: "puzzle",
+          featured: true,
+          badge: { en: "🪷 NEW · 9×9 & MINI 6×6", ru: "🪷 НОВИНКА · 9×9 И МИНИ 6×6" },
+          genre: { en: "Zen Logic Puzzle", ru: "Дзен Судоку" },
+          desc: {
+            en: "Unique-solution 9×9 & quick 6×6 Mini-Sudoku with explainable smart hints, Auto-Notes, Auto-Finish & monthly Trophy Case.",
+            ru: "Судоку 9×9 и быстрый Мини 6×6 с обучающими подсказками, Авто-заметками, Авто-добивкой и полкой кубков месяца."
+          },
+          playgama: "https://playgama.ai/play/mvscedy2ts3b2w"
+        },
+        {
           slug: "prism-breaker",
           title: "Prism Breaker",
           cat: "action",
@@ -529,7 +581,7 @@
               <p class="desc">${g.desc[lang]}</p>
               <div class="actions">
                 <a class="play-btn" data-track="${g.slug}" href="${g.playgama}" target="_blank" rel="noopener">${lang === "ru" ? "▶ ИГРАТЬ" : "▶ PLAY NOW"}</a>
-                <a class="mirror-btn" data-track="${g.slug}_itch" href="${g.itch}" target="_blank" rel="noopener">itch.io</a>
+                ${g.itch ? `<a class="mirror-btn" data-track="${g.slug}_itch" href="${g.itch}" target="_blank" rel="noopener">itch.io</a>` : ""}
               </div>
             </div>
           </article>
