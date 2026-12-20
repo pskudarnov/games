@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkudarnovGames — Play 14 Free HTML5 Browser Games Instantly</title>
+    <title>SkudarnovGames — Play 15 Free Browser Games Instantly</title>
     <meta
       name="description"
-      content="Play 14 fast, addictive HTML5 browser games by SkudarnovGames on PC & mobile — no downloads, no installs. Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen & more!"
+      content="Play 15 fast, addictive HTML5 &amp; 3D browser games by SkudarnovGames on PC &amp; mobile — no downloads, no installs. Emberkeep, Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen &amp; more!"
     />
-    <meta property="og:title" content="SkudarnovGames — Free Instant Browser Games" />
+    <meta property="og:title" content="SkudarnovGames — 15 Free Instant Browser Games" />
     <meta
       property="og:description"
-      content="Play Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen and 10 more HTML5 games free in your browser — PC & mobile!"
+      content="Play Emberkeep (3D), Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen and 10 more browser games free on PC &amp; mobile!"
     />
     <meta property="og:url" content="https://pskudarnov.github.io/games/" />
     <meta property="og:image" content="https://pskudarnov.github.io/games/assets/og-cover.jpg" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SkudarnovGames — Play 14 Free HTML5 Browser Games Instantly" />
+    <meta name="twitter:title" content="SkudarnovGames — Play 15 Free Browser Games Instantly" />
     <meta
       name="twitter:description"
-      content="Play Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen and 10 more HTML5 games free in your browser — PC & mobile!"
+      content="Play Emberkeep (3D), Hotel Nocturne, Block Blastik, Slova Puzzle, Sudoku Zen and 10 more browser games free on PC &amp; mobile!"
     />
     <meta name="twitter:image" content="https://pskudarnov.github.io/games/assets/og-cover.jpg" />
     <link rel="icon" href="assets/avatar.png" />
@@ -343,10 +343,10 @@
 
       <div class="toolbar">
         <div class="filters" id="filters">
-          <button class="pill active" data-cat="all">All (10)</button>
-          <button class="pill" data-cat="action">Action</button>
-          <button class="pill" data-cat="puzzle">Puzzle &amp; Merge</button>
-          <button class="pill" data-cat="sports">Sports &amp; Cards</button>
+          <button class="pill active" data-cat="all">All (15)</button>
+          <button class="pill" data-cat="action">Action (5)</button>
+          <button class="pill" data-cat="puzzle">Puzzle &amp; Merge (7)</button>
+          <button class="pill" data-cat="sports">Sports &amp; Cards (3)</button>
         </div>
         <button class="lang-btn" id="lang-btn">RU / EN</button>
       </div>
@@ -578,8 +578,24 @@
       function render() {
         document.getElementById("tagline").textContent =
           lang === "ru"
-            ? "Быстрые HTML5-игры от SkudarnovGames — открываются за секунду с ПК и телефона, без скачивания и регистрации."
-            : "Fast, lightweight HTML5 browser games built for instant play on PC & mobile — zero downloads, zero installs.";
+            ? "15 быстрых браузерных игр от SkudarnovGames (HTML5 и 3D WebGL) — открываются за секунду с ПК и телефона, без скачивания и регистрации."
+            : "15 fast HTML5 & 3D browser games built for instant play on PC & mobile — zero downloads, zero installs.";
+
+        const catCounts = {
+          all: GAMES.length,
+          action: GAMES.filter((g) => g.cat === "action").length,
+          puzzle: GAMES.filter((g) => g.cat === "puzzle").length,
+          sports: GAMES.filter((g) => g.cat === "sports").length
+        };
+        const catLabels = {
+          all: lang === "ru" ? `Все (${catCounts.all})` : `All (${catCounts.all})`,
+          action: lang === "ru" ? `Экшн (${catCounts.action})` : `Action (${catCounts.action})`,
+          puzzle: lang === "ru" ? `Пазлы и слияние (${catCounts.puzzle})` : `Puzzle & Merge (${catCounts.puzzle})`,
+          sports: lang === "ru" ? `Спорт и карты (${catCounts.sports})` : `Sports & Cards (${catCounts.sports})`
+        };
+        document.querySelectorAll("#filters .pill").forEach((p) => {
+          p.textContent = catLabels[p.dataset.cat] || p.textContent;
+        });
 
         const list = cat === "all" ? GAMES : GAMES.filter((g) => g.cat === cat);
         const grid = document.getElementById("grid");
