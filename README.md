@@ -1,6 +1,6 @@
 # SkudarnovGames Hub
 
-Единая витрина и каталог всех 15 веб-игр студии `SkudarnovGames` для GitHub Pages (`https://pskudarnov.github.io/games/`) и Telegram Mini App (`https://t.me/skudarnovgames_pub_bot/games`).
+Единая витрина и каталог всех 16 веб-игр студии `SkudarnovGames` для GitHub Pages (`https://pskudarnov.github.io/games/`) и Telegram Mini App (`https://t.me/skudarnovgames_pub_bot/games`).
 
 ## Структура
 
