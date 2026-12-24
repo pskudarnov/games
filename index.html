@@ -632,7 +632,7 @@
 
         function withUtm(url, g) {
           const sep = url.includes("?") ? "&" : "?";
-          const camp = g.featured ? "top5" : "catalog";
+          const camp = g.featured ? "top6" : "catalog";
           return `${url}${sep}utm_source=skudarnovgames_hub&utm_medium=catalog&utm_campaign=${camp}&utm_content=${g.slug}`;
         }
 
