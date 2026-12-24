@@ -343,11 +343,11 @@
 
       <div class="toolbar">
         <div class="filters" id="filters">
-          <button class="pill active" data-cat="all">All (16)</button>
-          <button class="pill" data-cat="top">⭐ Top 6</button>
+          <button class="pill active" data-cat="all">All (17)</button>
+          <button class="pill" data-cat="top">⭐ Top 7</button>
           <button class="pill" data-cat="action">Action (5)</button>
           <button class="pill" data-cat="puzzle">Puzzle &amp; Merge (8)</button>
-          <button class="pill" data-cat="sports">Sports &amp; Cards (3)</button>
+          <button class="pill" data-cat="sports">Sports &amp; Sim (4)</button>
         </div>
         <button class="lang-btn" id="lang-btn">RU / EN</button>
       </div>
@@ -361,6 +361,19 @@
 
     <script>
       const GAMES = [
+        {
+          slug: "ice-bite",
+          title: "Ice Bite",
+          cat: "sports",
+          featured: true,
+          badge: { en: "🆕 NEW · ICE FISHING", ru: "🆕 НОВИНКА · ЗИМНЯЯ РЫБАЛКА" },
+          genre: { en: "2D Ice Fishing Sim", ru: "2D Зимняя рыбалка" },
+          desc: {
+            en: "Cozy one-tap winter ice fishing: 30 fish species across 5 scenic lakes, 5 gear branches with a 3-level sonar, 90-star journal & daily tasks!",
+            ru: "Уютная зимняя рыбалка в одно касание: 30 видов рыб на 5 водоёмах, 5 веток снастей с эхолотом, журнал на 90 звёзд и задания дня!"
+          },
+          playgama: "https://playgama.ai/play/wsqqhpu76p2mlq"
+        },
         {
           slug: "color-loop-factory",
           title: "Color Loop Factory",
@@ -609,8 +622,8 @@
       function render() {
         document.getElementById("tagline").textContent =
           lang === "ru"
-            ? "16 быстрых браузерных игр от SkudarnovGames (HTML5 и 3D WebGL) — открываются за секунду с ПК и телефона, без скачивания и регистрации."
-            : "16 fast HTML5 & 3D browser games built for instant play on PC & mobile — zero downloads, zero installs.";
+            ? "17 быстрых браузерных игр от SkudarnovGames (HTML5 и 3D WebGL) — открываются за секунду с ПК и телефона, без скачивания и регистрации."
+            : "17 fast HTML5 & 3D browser games built for instant play on PC & mobile — zero downloads, zero installs.";
 
         const catCounts = {
           all: GAMES.length,
@@ -624,7 +637,7 @@
           top: lang === "ru" ? `⭐ Топ-${catCounts.top}` : `⭐ Top ${catCounts.top}`,
           action: lang === "ru" ? `Экшн (${catCounts.action})` : `Action (${catCounts.action})`,
           puzzle: lang === "ru" ? `Пазлы и слияние (${catCounts.puzzle})` : `Puzzle & Merge (${catCounts.puzzle})`,
-          sports: lang === "ru" ? `Спорт и карты (${catCounts.sports})` : `Sports & Cards (${catCounts.sports})`
+          sports: lang === "ru" ? `Спорт и симуляторы (${catCounts.sports})` : `Sports & Sim (${catCounts.sports})`
         };
         document.querySelectorAll("#filters .pill").forEach((p) => {
           p.textContent = catLabels[p.dataset.cat] || p.textContent;
